@@ -1,4 +1,4 @@
-import { getWeatherByLocation } from "@/api/weather";
+import { getWeatherByLocation } from "@/server/weather";
 import { parseCoordinates, parseLanguage, parseUnits } from "@/app/api/_lib/params";
 import { NextRequest, NextResponse } from "next/server";
 

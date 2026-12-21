@@ -2,10 +2,10 @@
  * @jest-environment node
  */
 import { GET } from "@/app/api/geocode/route";
-import { getLocationByCoordinates, searchLocations } from "@/api/location";
+import { getLocationByCoordinates, searchLocations } from "@/server/location";
 import { NextRequest } from "next/server";
 
-jest.mock("@/api/location");
+jest.mock("@/server/location");
 
 const mockedSearchLocations = searchLocations as jest.MockedFunction<typeof searchLocations>;
 const mockedGetLocationByCoordinates = getLocationByCoordinates as jest.MockedFunction<typeof getLocationByCoordinates>;

@@ -2,12 +2,12 @@
  * @jest-environment node
  */
 import { GET } from "@/app/api/weather/route";
-import { getWeatherByLocation } from "@/api/weather";
+import { getWeatherByLocation } from "@/server/weather";
 import { LanguageCodes } from "@/enums/languages-codes";
 import { Units } from "@/enums/unit";
 import { NextRequest } from "next/server";
 
-jest.mock("@/api/weather");
+jest.mock("@/server/weather");
 
 const mockedGetWeatherByLocation = getWeatherByLocation as jest.MockedFunction<typeof getWeatherByLocation>;
 

@@ -1,4 +1,4 @@
-import { getLocationByCoordinates, searchLocations } from "@/api/location";
+import { getLocationByCoordinates, searchLocations } from "@/server/location";
 import axios from "axios";
 
 describe("searchLocations", () => {

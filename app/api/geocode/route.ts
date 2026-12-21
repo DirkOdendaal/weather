@@ -1,4 +1,4 @@
-import { getLocationByCoordinates, searchLocations } from "@/api/location";
+import { getLocationByCoordinates, searchLocations } from "@/server/location";
 import { parseCoordinates } from "@/app/api/_lib/params";
 import { NextRequest, NextResponse } from "next/server";
 

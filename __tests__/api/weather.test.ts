@@ -1,4 +1,4 @@
-import { getForecastByLocation, getWeatherByLocation } from "@/api/weather";
+import { getForecastByLocation, getWeatherByLocation } from "@/server/weather";
 import { LanguageCodes } from "@/enums/languages-codes";
 import { Units } from "@/enums/unit";
 import { Location } from "@/types/location";

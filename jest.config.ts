@@ -16,7 +16,7 @@ const config: Config = {
     "^@/(.*)$": "<rootDir>/$1",
   },
   collectCoverageFrom: [
-    "api/**/*.{js,ts,tsx}",
+    "server/**/*.{js,ts,tsx}",
     "app/**/*.{js,ts,tsx}",
     "components/**/*.{js,ts,tsx}",
     "context-providers/**/*.{js,ts,tsx}",
