@@ -24,6 +24,13 @@ export const getFormattedDate = (timestamp: number, language: LanguageCodes, tim
   return new Date(timestamp * 1000).toLocaleDateString(LOCALE_BY_LANGUAGE[language] ?? "en-US", options);
 };
 
+/** Formats a UNIX (seconds) timestamp as a short weekday, e.g. "Tue" or "di". */
+export const getFormattedWeekday = (timestamp: number, language: LanguageCodes, timeZone?: string): string =>
+  new Date(timestamp * 1000).toLocaleDateString(LOCALE_BY_LANGUAGE[language] ?? "en-US", {
+    weekday: "short",
+    ...(timeZone && { timeZone }),
+  });
+
 export const getCurrentLocation = (): Promise<LatLon> => {
   return new Promise((resolve) => {
     // Check if we're in the browser and geolocation is available

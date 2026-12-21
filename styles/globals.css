@@ -1,3 +1,57 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* Light styles are the base; `.dark` (set on <html> by next-themes) overrides them. */
+@layer components {
+  /* Cards: paper on a paper-soft page in light mode, soft night on night in dark mode,
+     with a thin edge so they still separate from the page. */
+  .weather-card {
+    border-radius: 14px;
+    background: hsl(var(--heroui-content1));
+    color: hsl(var(--heroui-foreground));
+    border: 1px solid hsl(var(--heroui-foreground) / 0.15);
+  }
+
+  /* Sun and moon: amber fill with night lines in light mode, where amber lines alone are too faint;
+     amber lines in dark mode. */
+  .celestial {
+    color: hsl(var(--heroui-foreground));
+    fill: hsl(var(--heroui-primary));
+  }
+
+  .dark .celestial {
+    color: hsl(var(--heroui-primary));
+    fill: none;
+  }
+
+  /* Filled with the card colour, so a cloud covers the sun or moon behind it. */
+  .cloud {
+    fill: hsl(var(--heroui-content1));
+  }
+
+  .forecast-track {
+    position: relative;
+    height: 0.5rem;
+    border-radius: 999px;
+    background: hsl(var(--heroui-foreground) / 0.1);
+  }
+
+  .forecast-bar {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    min-width: 0.5rem;
+    border-radius: 999px;
+    background: hsl(var(--heroui-primary));
+    transition:
+      left 0.45s cubic-bezier(0.2, 0.8, 0.2, 1),
+      width 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .forecast-bar {
+    transition: none;
+  }
+}

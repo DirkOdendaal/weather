@@ -1,31 +1,26 @@
-import { Card, CardBody, Skeleton, Divider } from "@heroui/react";
+import { Skeleton } from "@heroui/react";
 import { FC } from "react";
 
 const CurrentWeatherSkeleton: FC = () => {
   return (
-    <Card className="h-full">
-      <CardBody className="p-6">
-        <div className="flex flex-col items-center mb-4">
-          <Skeleton className="w-24 h-24 rounded-full" />
-          <Skeleton className="h-8 w-16 rounded-lg mt-2" />
-          <Skeleton className="h-4 w-24 rounded-lg mt-2" />
+    <section className="weather-card p-6">
+      <div className="flex items-center gap-5">
+        <Skeleton className="size-20 flex-none rounded-full" />
+        <div>
+          <Skeleton className="h-14 w-24 rounded-lg" />
+          <Skeleton className="mt-2 h-5 w-32 rounded-lg" />
         </div>
+      </div>
 
-        <Divider className="my-4" />
-
-        <div className="grid grid-cols-2 gap-4">
-          {[...Array(4)].map((_, index) => (
-            <div key={index} className="flex items-center gap-2">
-              <Skeleton className="h-10 w-10 rounded-md" />
-              <div>
-                <Skeleton className="h-3 w-16 rounded-lg" />
-                <Skeleton className="h-4 w-10 rounded-lg mt-1" />
-              </div>
-            </div>
-          ))}
-        </div>
-      </CardBody>
-    </Card>
+      <div className="mt-6 grid grid-cols-2 gap-4 border-t border-divider pt-5">
+        {[...Array(4)].map((_, index) => (
+          <div key={index}>
+            <Skeleton className="h-4 w-20 rounded-lg" />
+            <Skeleton className="mt-1.5 h-5 w-14 rounded-lg" />
+          </div>
+        ))}
+      </div>
+    </section>
   );
 };
 

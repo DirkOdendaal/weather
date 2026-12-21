@@ -1,5 +1,5 @@
 import { LanguageCodes } from "@/enums/languages-codes";
-import { getFormattedDate } from "@/utils/utils";
+import { getFormattedDate, getFormattedWeekday } from "@/utils/utils";
 
 describe("getFormattedDate", () => {
   // 2026-08-28T09:00:00Z
@@ -18,5 +18,18 @@ describe("getFormattedDate", () => {
     const justAfterMidnightUtc = Date.UTC(2026, 7, 28, 1, 0, 0) / 1000;
 
     expect(getFormattedDate(justAfterMidnightUtc, LanguageCodes.EN, "America/Los_Angeles")).toBe("Thursday, Aug 27");
+  });
+});
+
+describe("getFormattedWeekday", () => {
+  // 2026-08-28T09:00:00Z, a Friday
+  const timestamp = Date.UTC(2026, 7, 28, 9, 0, 0) / 1000;
+
+  it("formats a short weekday", () => {
+    expect(getFormattedWeekday(timestamp, LanguageCodes.EN, "UTC")).toBe("Fri");
+  });
+
+  it("localises the output for Dutch", () => {
+    expect(getFormattedWeekday(timestamp, LanguageCodes.NL, "UTC")).toBe("vr");
   });
 });

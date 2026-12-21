@@ -21,3 +21,14 @@ export interface LineSegment {
   x2: number;
   y2: number;
 }
+
+export interface TemperatureRange {
+  min: number;
+  max: number;
+}
+
+/** Where a day's bar sits on the forecast's temperature scale, in percent. */
+export interface RangeBar {
+  left: number;
+  width: number;
+}

@@ -31,17 +31,19 @@ const Home = () => {
             initial={{ opacity: 0, y: 20 }}
             transition={{ duration: 0.5 }}
           >
-            <h1 className="text-2xl md:text-3xl font-semibold mb-2">
+            <h1 className="mb-2 text-4xl font-extrabold tracking-tight md:text-5xl">
               {languageConfig.displayTexts.weatherLocationHeader.replace("{location}", locationName)}
             </h1>
-            <p className="text-foreground-500">{getFormattedDate(Date.now() / 1000, languageConfig.languageCode)}</p>
+            <p className="font-mono text-foreground/60">
+              {getFormattedDate(Date.now() / 1000, languageConfig.languageCode)}
+            </p>
           </motion.div>
         )}
 
         {error ? (
           <div className="text-danger text-center py-10">{error}. Please try another location.</div>
         ) : (
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-3">
             <div className="lg:col-span-1">
               <CurrentWeatherComponent />
             </div>

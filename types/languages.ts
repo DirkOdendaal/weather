@@ -11,7 +11,6 @@ export interface LanguageConfig {
     languageLabel: string;
     weatherLocationHeader: string;
     weatherForecastHeader: string;
-    weatherForecastSubHeader: string;
     feelsLike: string;
     humidity: string;
     windSpeed: string;

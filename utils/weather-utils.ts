@@ -1,6 +1,6 @@
 import { WeatherCondition } from "@/enums/weather-condition";
 import { Forecast, ForecastListItem } from "@/types/weather";
-import { CelestialShape, LineSegment, WeatherIconKind } from "@/types/weather-icon";
+import { CelestialShape, LineSegment, RangeBar, TemperatureRange, WeatherIconKind } from "@/types/weather-icon";
 
 const CONDITION_BY_ICON_CODE: Record<string, WeatherCondition> = {
   "01": WeatherCondition.Clear,
@@ -25,6 +25,22 @@ export const getWeatherIconKind = (iconCode: string): WeatherIconKind => ({
   isNight: iconCode.endsWith(NIGHT_SUFFIX),
 });
 
+/** Lowest and highest temperature across the forecast. */
+export const getTemperatureRange = (forecast: Array<ForecastListItem>): TemperatureRange => ({
+  min: Math.min(...forecast.map((day) => day.main.temp_min)),
+  max: Math.max(...forecast.map((day) => day.main.temp_max)),
+});
+
+/** Where a day's low–high bar sits on the forecast's temperature scale, in percent. */
+export const getRangeBar = (day: ForecastListItem, range: TemperatureRange): RangeBar => {
+  const span = range.max - range.min || 1;
+
+  return {
+    left: ((day.main.temp_min - range.min) / span) * 100,
+    width: ((day.main.temp_max - day.main.temp_min) / span) * 100,
+  };
+};
+
 /** Evenly spaced rays around the sun, from just outside its disc outwards. */
 export const getSunRays = ({ cx, cy, rays }: CelestialShape, count: number): Array<LineSegment> =>
   Array.from({ length: count }, (_, i) => {
@@ -37,31 +53,6 @@ export const getSunRays = ({ cx, cy, rays }: CelestialShape, count: number): Arr
       y2: cy + Math.sin(angle) * rays.outer,
     };
   });
-
-export const getWeatherIcon = (condition: string): string => {
-  const iconMap: Record<string, string> = {
-    "01d": "wi:day-sunny",
-    "01n": "wi:moon-alt-new",
-    "02d": "wi:forecast-io-partly-cloudy-day",
-    "02n": "wi:forecast-io-partly-cloudy-night",
-    "03d": "wi:forecast-io-partly-cloudy-night",
-    "03n": "wi:forecast-io-partly-cloudy-night",
-    "04d": "wi:cloudy",
-    "04n": "wi:cloudy",
-    "09d": "wi:wu-rain",
-    "09n": "wi:wu-rain",
-    "10d": "wi:day-rain",
-    "10n": "wi:night-alt-rain",
-    "11d": "wi:day-thunderstorm",
-    "11n": "wi:night-alt-thunderstorm",
-    "13d": "wi:snowflake-cold",
-    "13n": "wi:snowflake-cold",
-    "50d": "wi:fog",
-    "50n": "wi:fog",
-  };
-
-  return iconMap[condition] || "lucide:cloud";
-};
 
 export const aggregateForecastByDay = (forecast: Forecast): Array<ForecastListItem> => {
   const days: Record<string, Array<ForecastListItem>> = {};
