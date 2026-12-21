@@ -13,10 +13,12 @@ import {
 } from "@heroui/react";
 import { Icon } from "@iconify/react";
 import ThemeSwitch from "./theme-switch";
+import WeatherIcon from "./weather-icon";
 import LocationSearch from "./location-search";
 import { useAppContext } from "@/context-providers/application-provider";
 import { LanguageCodes } from "@/enums/languages-codes";
 import { Units } from "@/enums/unit";
+import { WeatherCondition } from "@/enums/weather-condition";
 
 const Navbar: FC = () => {
   const { languageConfig, changeLanguage, changeUnitSystem, unit } = useAppContext();
@@ -24,8 +26,8 @@ const Navbar: FC = () => {
   return (
     <HeroUiNavbar isBordered maxWidth="xl">
       <NavbarBrand>
-        <Icon className="text-primary mr-2" height={28} icon="lucide:cloud-sun" width={28} />
-        <p className="font-semibold text-inherit">{languageConfig.displayTexts.title}</p>
+        <WeatherIcon className="mr-2 size-8" condition={WeatherCondition.PartlyCloudy} isNight={false} />
+        <p className="text-lg font-extrabold tracking-tight text-inherit">{languageConfig.displayTexts.title}</p>
       </NavbarBrand>
 
       <NavbarContent className="flex w-full gap-2" justify="center">

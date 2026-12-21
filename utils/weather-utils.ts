@@ -1,4 +1,42 @@
+import { WeatherCondition } from "@/enums/weather-condition";
 import { Forecast, ForecastListItem } from "@/types/weather";
+import { CelestialShape, LineSegment, WeatherIconKind } from "@/types/weather-icon";
+
+const CONDITION_BY_ICON_CODE: Record<string, WeatherCondition> = {
+  "01": WeatherCondition.Clear,
+  "02": WeatherCondition.PartlyCloudy,
+  "03": WeatherCondition.Clouds,
+  "04": WeatherCondition.Clouds,
+  "09": WeatherCondition.Rain,
+  "10": WeatherCondition.Rain,
+  "11": WeatherCondition.Thunderstorm,
+  "13": WeatherCondition.Snow,
+  "50": WeatherCondition.Mist,
+};
+
+const NIGHT_SUFFIX = "n";
+
+/**
+ * Turns an OpenWeather icon code (e.g. "10d", "02n") into the icon to draw.
+ * Unknown codes fall back to clouds.
+ */
+export const getWeatherIconKind = (iconCode: string): WeatherIconKind => ({
+  condition: CONDITION_BY_ICON_CODE[iconCode.slice(0, 2)] ?? WeatherCondition.Clouds,
+  isNight: iconCode.endsWith(NIGHT_SUFFIX),
+});
+
+/** Evenly spaced rays around the sun, from just outside its disc outwards. */
+export const getSunRays = ({ cx, cy, rays }: CelestialShape, count: number): Array<LineSegment> =>
+  Array.from({ length: count }, (_, i) => {
+    const angle = (i / count) * 2 * Math.PI;
+
+    return {
+      x1: cx + Math.cos(angle) * rays.inner,
+      y1: cy + Math.sin(angle) * rays.inner,
+      x2: cx + Math.cos(angle) * rays.outer,
+      y2: cy + Math.sin(angle) * rays.outer,
+    };
+  });
 
 export const getWeatherIcon = (condition: string): string => {
   const iconMap: Record<string, string> = {
