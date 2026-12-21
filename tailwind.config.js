@@ -1,5 +1,29 @@
 import { heroui } from "@heroui/theme"
 
+// Keep in sync with config/palette.ts (this file is plain JS, loaded by Tailwind directly).
+const palette = {
+  night: "#111419",
+  nightSoft: "#1c2028",
+  paper: "#f7f6f2",
+  paperSoft: "#ecebe5",
+  amber: "#f5b942",
+}
+
+const amber = {
+  50: "#fef8ec",
+  100: "#fdf0d4",
+  200: "#fbe2a9",
+  300: "#f9d37e",
+  400: "#f7c55f",
+  500: palette.amber,
+  600: "#e09a1a",
+  700: "#b07612",
+  800: "#7f540d",
+  900: "#4e3308",
+  DEFAULT: palette.amber,
+  foreground: palette.night,
+}
+
 /** @type {import('tailwindcss').Config} */
 const config = {
   content: [
@@ -44,62 +68,63 @@ const config = {
       },
     },
     themes: {
+      // Paper page, paper cards outlined in night with a hard night shadow.
       light: {
         colors: {
-          "primary": {
-            "50": "#e6f1fe",
-            "100": "#cce3fd",
-            "200": "#99c7fb",
-            "300": "#66aaf9",
-            "400": "#338ef7",
-            "500": "#006FEE",
-            "600": "#005bc4",
-            "700": "#004493",
-            "800": "#002e62",
-            "900": "#001731",
-            "DEFAULT": "#006FEE",
-            "foreground": "#fff"
-          }
-        }
+          background: { DEFAULT: palette.paperSoft },
+          foreground: { DEFAULT: palette.night },
+          content1: { DEFAULT: palette.paper, foreground: palette.night },
+          content2: { DEFAULT: "#e3e1da", foreground: palette.night },
+          content3: { DEFAULT: "#d6d4cc", foreground: palette.night },
+          content4: { DEFAULT: "#c5c3bb", foreground: palette.night },
+          divider: { DEFAULT: "rgba(17, 20, 25, 0.15)" },
+          focus: { DEFAULT: palette.amber },
+          default: {
+            50: palette.paper,
+            100: palette.paperSoft,
+            200: "#dedcd4",
+            300: "#c5c3bb",
+            400: "#a09e97",
+            500: "#7b7a75",
+            600: "#5a5a57",
+            700: "#3b3d3f",
+            800: "#25282d",
+            900: palette.night,
+            DEFAULT: "#dedcd4",
+            foreground: palette.night,
+          },
+          primary: amber,
+        },
       },
+      // Night page, softer night cards with a hard amber shadow.
       dark: {
         colors: {
-          background: {
-            DEFAULT: "#0f172a"
+          background: { DEFAULT: palette.night },
+          foreground: { DEFAULT: palette.paper },
+          content1: { DEFAULT: palette.nightSoft, foreground: palette.paper },
+          content2: { DEFAULT: "#262b34", foreground: palette.paper },
+          content3: { DEFAULT: "#313743", foreground: palette.paper },
+          content4: { DEFAULT: "#3d4452", foreground: palette.paper },
+          divider: { DEFAULT: "rgba(247, 246, 242, 0.15)" },
+          focus: { DEFAULT: palette.amber },
+          default: {
+            50: palette.nightSoft,
+            100: "#262b34",
+            200: "#313743",
+            300: "#3d4452",
+            400: "#5b6270",
+            500: "#7d838f",
+            600: "#a3a8b0",
+            700: "#c8cbcf",
+            800: "#e3e3e0",
+            900: palette.paper,
+            DEFAULT: "#313743",
+            foreground: palette.paper,
           },
-          content1: {
-            DEFAULT: "#1e293b",
-            foreground: "#f8fafc"
-          },
-          content2: {
-            DEFAULT: "#334155",
-            foreground: "#f1f5f9"
-          },
-          content3: {
-            DEFAULT: "#475569",
-            foreground: "#e2e8f0"
-          },
-          content4: {
-            DEFAULT: "#64748b",
-            foreground: "#cbd5e1"
-          },
-          "primary": {
-            "50": "#001731",
-            "100": "#002e62",
-            "200": "#004493",
-            "300": "#005bc4",
-            "400": "#006FEE",
-            "500": "#338ef7",
-            "600": "#66aaf9",
-            "700": "#99c7fb",
-            "800": "#cce3fd",
-            "900": "#e6f1fe",
-            "DEFAULT": "#338ef7",
-            "foreground": "#fff"
-          }
-        }
-      }
-    }
+          primary: amber,
+        },
+      },
+    },
   })],
 }
 

@@ -5,7 +5,8 @@ import clsx from "clsx";
 import { Providers } from "./providers";
 
 import { siteConfig } from "@/config/site";
-import { fontSans } from "@/config/fonts";
+import { fontMono, fontSans } from "@/config/fonts";
+import { palette } from "@/config/palette";
 import { ReactNode } from "react";
 
 export const metadata: Metadata = {
@@ -16,8 +17,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "white" },
-    { media: "(prefers-color-scheme: dark)", color: "black" },
+    { media: "(prefers-color-scheme: light)", color: palette.paperSoft },
+    { media: "(prefers-color-scheme: dark)", color: palette.night },
   ],
 };
 
@@ -27,7 +28,13 @@ const RootLayout = ({ children }: { children: ReactNode }) => {
       <head>
         <title>{siteConfig.name}</title>
       </head>
-      <body className={clsx("min-h-screen text-foreground bg-background font-sans antialiased", fontSans.variable)}>
+      <body
+        className={clsx(
+          "min-h-screen text-foreground bg-background font-sans antialiased",
+          fontSans.variable,
+          fontMono.variable,
+        )}
+      >
         <Providers themeProps={{ attribute: "class" }}>{children}</Providers>
       </body>
     </html>
