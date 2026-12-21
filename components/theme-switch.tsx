@@ -4,8 +4,9 @@ import { Icon } from "@iconify/react";
 import { useTheme } from "next-themes";
 
 const ThemeSwitch: FC = () => {
-  const { theme, setTheme } = useTheme();
-  const isDark = theme === "dark";
+  const { resolvedTheme, setTheme } = useTheme();
+  // resolvedTheme, not theme: with the default "system" theme, theme is "system" even while dark shows.
+  const isDark = resolvedTheme === "dark";
 
   const handleToggle = () => {
     setTheme(isDark ? "light" : "dark");
