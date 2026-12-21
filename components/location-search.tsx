@@ -4,21 +4,12 @@ import { useAppContext } from "@/context-providers/application-provider";
 import { useWeatherContext } from "@/context-providers/weather-provider";
 import { searchLocations } from "@/services/weather-api";
 import { Location } from "@/types/location";
+import { locationId, locationLabel, locationRegion } from "@/utils/location";
 import { Autocomplete, AutocompleteItem } from "@heroui/react";
 import { Icon } from "@iconify/react";
 import { useQuery } from "@tanstack/react-query";
 import { FC, Key, useState } from "react";
 import { useDebounceValue } from "usehooks-ts";
-
-const locationKey = (location: Location): string => `${location.lat},${location.lon}`;
-
-const locationRegion = (location: Location): string => [location.state, location.country].filter(Boolean).join(", ");
-
-const locationLabel = (location: Location): string => {
-  const region = locationRegion(location);
-
-  return region ? `${location.name}, ${region}` : location.name;
-};
 
 const LocationSearch: FC = () => {
   const { languageConfig } = useAppContext();
@@ -52,7 +43,7 @@ const LocationSearch: FC = () => {
   const handleSelectionChange = (key: Key | null) => {
     if (key == null) return;
 
-    const selected = results.find((location) => locationKey(location) === key);
+    const selected = results.find((location) => locationId(location) === key);
 
     if (selected) {
       const label = locationLabel(selected);
@@ -85,7 +76,7 @@ const LocationSearch: FC = () => {
       onSelectionChange={handleSelectionChange}
     >
       {(location: Location) => (
-        <AutocompleteItem key={locationKey(location)} textValue={locationLabel(location)}>
+        <AutocompleteItem key={locationId(location)} textValue={locationLabel(location)}>
           <div className="flex flex-col">
             <span className="text-small">{location.name}</span>
             {locationRegion(location) && <span className="text-tiny text-default-400">{locationRegion(location)}</span>}
